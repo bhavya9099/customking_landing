@@ -1,0 +1,16 @@
+# Node / tooling
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# IMPORTANT:
+# Do not ignore assets/ref/ — these are required product images and videos.

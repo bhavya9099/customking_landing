@@ -2,7 +2,7 @@
    While `email` is empty, forms show the enquiry text for copying and send nothing. */
 const SITE = { email: "", phone: "", address: "" };
 
-const R = "assets/art/";
+const R = "assets/ref/";
 
 const PRODUCTS = [
   { id: "east-west", name: "East-West Engagement Ring", img: "06-engagement-front", cat: "engagement", tag: "Signature", text: "Emerald-cut centre stone set sideways on a pavé band.", big: true },
@@ -86,7 +86,7 @@ function layout() {
       <div><h5>Explore</h5><ul>${NAV.slice(1).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
       <div><h5>Contact</h5><ul>${contact.length ? contact.map(c => `<li>${esc(c)}</li>`).join("") : "<li>Phone, email and address to be added</li>"}<li><a href="contact.html">Send an enquiry</a></li></ul></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} Custom King NYC</span><span>Product photography coming soon.</span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} Custom King NYC</span><span>Photography and video are temporary placeholders.</span></div>
   </div></footer>`;
 
   const burger = $(".burger"), nav = $("#nav");
@@ -96,7 +96,7 @@ function layout() {
 /* ---------- Products ---------- */
 const card = (p, big) => `
   <article class="card${big ? " big" : ""}" data-cat="${p.cat}">
-    <div class="card-media"><span class="tag">${p.tag}</span><img src="${R}${p.img}.svg" alt="${p.name}" loading="lazy"></div>
+    <div class="card-media"><span class="tag">${p.tag}</span><img src="${R}${p.img}.webp" alt="${p.name}" loading="lazy"></div>
     <div class="card-body"><h3>${p.name}</h3><p>${p.text}</p>
       <button type="button" class="btn btn-line btn-sm btn-block add" data-add="${p.id}">Add to my list</button></div>
   </article>`;
@@ -122,11 +122,11 @@ function products() {
 function stylePicker() {
   const row = $("#stylePicker");
   if (!row) return;
-  row.innerHTML = STYLES.map((s, i) => `<button type="button" class="style-btn" data-i="${i}" aria-pressed="false"><img src="${R}${s.img}.svg" alt="" loading="lazy">${s.name}</button>`).join("");
+  row.innerHTML = STYLES.map((s, i) => `<button type="button" class="style-btn" data-i="${i}" aria-pressed="false"><img src="${R}${s.img}.webp" alt="" loading="lazy">${s.name}</button>`).join("");
   const show = i => {
     const s = STYLES[i];
     $$(".style-btn", row).forEach((b, n) => b.setAttribute("aria-pressed", n === i));
-    $("#styleImg").src = `${R}${s.img}.svg`;
+    $("#styleImg").src = `${R}${s.img}.webp`;
     $("#styleImg").alt = `${s.name} ring setting`;
     $("#styleName").textContent = s.name;
     $("#styleText").textContent = s.text;
@@ -144,13 +144,13 @@ function designer() {
   if (!form) return;
   const wanted = new URLSearchParams(location.search).get("style");
   const start = STYLES.some(s => s.id === wanted) ? wanted : STYLES[0].id;
-  $("#designStyles").innerHTML = STYLES.map(s => `<label class="style-btn"><input type="radio" name="Style" value="${s.name}" data-img="${s.img}"${s.id === start ? " checked" : ""}><img src="${R}${s.img}.svg" alt="">${s.name}</label>`).join("");
+  $("#designStyles").innerHTML = STYLES.map(s => `<label class="style-btn"><input type="radio" name="Style" value="${s.name}" data-img="${s.img}"${s.id === start ? " checked" : ""}><img src="${R}${s.img}.webp" alt="">${s.name}</label>`).join("");
 
   const update = () => {
     const d = new FormData(form);
     const style = $('input[name="Style"]:checked', form);
     const img = $("#previewImg");
-    img.src = `${R}${style.dataset.img}.svg`;
+    img.src = `${R}${style.dataset.img}.webp`;
     img.alt = `${style.value} ring preview`;
     img.style.filter = TINT[d.get("Metal")];
     $("#engravePreview").textContent = d.get("Engraving");
