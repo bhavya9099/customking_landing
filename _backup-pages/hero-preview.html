@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero Preview: The Royal Forge | Custom King</title>
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.forge { --metal: #E8C77E; position: relative; overflow: hidden; color: #F8F6F2; min-height: max(580px, calc(100vh - 121px)); display: flex; flex-direction: column;
+  background: radial-gradient(60% 70% at 68% 46%, #0B4733 0%, #052619 45%, #010D09 100%); }
+.forge canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.forge canvas:active { cursor: grabbing; }
+.forge-ghost { position: absolute; left: 0; right: 0; bottom: -.2em; text-align: center; font: 700 clamp(90px, 19vw, 340px)/1 var(--serif); letter-spacing: -.03em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(232,199,126,.13); pointer-events: none; user-select: none; }
+.forge-body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding-block: clamp(24px, 5vh, 72px) 22px; pointer-events: none; }
+.forge-copy { max-width: 580px; }
+.forge-copy > *, .forge-panel { pointer-events: auto; }
+.forge .eyebrow { color: var(--metal); transition: color .5s; }
+.forge h1 { font-size: clamp(46px, min(6.4vw, 9.4vh), 96px); line-height: .98; margin-bottom: 18px; }
+.forge h1 em { display: block; color: var(--metal); transition: color .5s; }
+.forge-copy p { color: rgba(248,246,242,.74); font-size: 16.5px; max-width: 42ch; }
+.forge .actions { margin-top: 22px; }
+.forge .actions .btn { min-height: 46px; padding: 11px 24px; border-radius: 8px; font-family: "Jost", var(--sans); font-weight: 500; font-size: 15px; }
+.forge .btn-order { background: #223844; color: #FFF; border-color: rgba(255,255,255,.22); box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.forge .btn-order:hover { background: #16242C; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+.forge .btn-order svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.forge .btn-b2b { background: #FFF; color: #223844; border-color: #C4CAD1; }
+.forge .btn-b2b:hover { background: #F1F4F6; }
+.forge-panel { display: grid; grid-template-columns: auto auto minmax(220px, 1fr); gap: 22px 34px; align-items: end; padding: 16px 22px; border: 1px solid rgba(232,199,126,.24); border-radius: 18px; background: rgba(2,18,12,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.forge-panel h2 { font: 500 10.5px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: rgba(248,246,242,.55); margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips button { min-height: 40px; padding: 7px 15px; border-radius: 99px; border: 1px solid rgba(248,246,242,.2); color: #F8F6F2; font-size: 13px; transition: border-color .2s, background .2s, color .2s; }
+.chips button:hover { border-color: var(--metal); }
+.chips button[aria-pressed="true"] { background: #F8F6F2; border-color: #F8F6F2; color: #06231A; font-weight: 600; }
+.swatches button { width: 40px; height: 40px; padding: 0; background: var(--c); border: 3px solid #06231A; box-shadow: 0 0 0 1px rgba(248,246,242,.25); }
+.swatches button[aria-pressed="true"] { background: var(--c); border-color: #06231A; box-shadow: 0 0 0 2px #F8F6F2; }
+.name-row { display: flex; gap: 8px; }
+.name-row input { flex: 1; width: 100%; min-width: 0; min-height: 40px; background: transparent; border: 0; border-bottom: 1px solid rgba(248,246,242,.35); color: #F8F6F2; font: italic 500 24px var(--serif); }
+.name-row input::placeholder { color: rgba(248,246,242,.38); }
+.name-row input:focus { outline: none; border-color: var(--metal); }
+.name-row button { min-height: 40px; padding: 7px 18px; border-radius: 99px; border: 1px solid var(--metal); color: var(--metal); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.forge-hint { position: absolute; top: 18px; right: var(--pad); font: 500 10.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(248,246,242,.5); pointer-events: none; }
+@media (max-width: 1100px) {
+  .forge-panel { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .forge-panel > * { min-width: 0; }
+}
+@media (max-width: 800px) {
+  .forge { min-height: 0; background: radial-gradient(90% 40% at 50% 22%, #0B4733 0%, #052619 50%, #010D09 100%); }
+  .forge canvas { height: 430px; bottom: auto; }
+  .forge-body { padding-block: 430px 28px; }
+  .forge-ghost { display: none; }
+  .forge-hint { top: 12px; left: 0; right: 0; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main>
+
+<section class="forge" id="forge">
+  <div class="forge-ghost" aria-hidden="true">CUSTOM KING</div>
+  <canvas id="dust" role="img" aria-label="Gold dust forming a custom ring"></canvas>
+  <span class="forge-hint" aria-hidden="true">Drag to spin · Tap to shatter</span>
+  <div class="wrap forge-body">
+    <div class="forge-copy">
+      <span class="eyebrow">The Royal Forge</span>
+      <h1>Your ring doesn't exist. <em>Yet.</em></h1>
+      <p>It starts as dust and an idea. Choose a setting, pick your metal, whisper a name, and watch it take shape.</p>
+      <div class="actions"><a class="btn btn-order" id="make" href="design.html?style=solitaire">Start Your Custom Order <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn btn-b2b" href="contact.html">Explore B2B Platform</a></div>
+    </div>
+    <div class="forge-panel">
+      <div><h2>Setting</h2><div class="chips" id="settings">
+        <button type="button" data-shape="solitaire" aria-pressed="true">Solitaire</button>
+        <button type="button" data-shape="halo" aria-pressed="false">Halo</button>
+        <button type="button" data-shape="three-stone" aria-pressed="false">Three-stone</button>
+        <button type="button" data-shape="toi-et-moi" aria-pressed="false">Toi et moi</button>
+        <button type="button" data-shape="crown" aria-pressed="false">♛ Crown</button>
+      </div></div>
+      <div><h2>Metal: <span id="metalName">Yellow gold</span></h2><div class="chips swatches" id="metals">
+        <button type="button" style="--c:#E8C77E" data-metal="#E8C77E" aria-label="Yellow gold" aria-pressed="true"></button>
+        <button type="button" style="--c:#DCE1E6" data-metal="#DCE1E6" aria-label="White gold" aria-pressed="false"></button>
+        <button type="button" style="--c:#EBAA92" data-metal="#EBAA92" aria-label="Rose gold" aria-pressed="false"></button>
+        <button type="button" style="--c:#B4C6D8" data-metal="#B4C6D8" aria-label="Platinum" aria-pressed="false"></button>
+      </div></div>
+      <form id="nameForm"><h2><label for="name">Whisper a name</label></h2><div class="name-row"><input id="name" maxlength="12" placeholder="Type a name" autocomplete="off"><button type="submit">Forge it</button></div></form>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="footer"></div>
+<script src="js/main.js"></script>
+<script>
+(() => {
+  const forge = document.getElementById("forge");
+  const canvas = document.getElementById("dust");
+  const ctx = canvas.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COUNT = innerWidth < 800 ? 4200 : 8500;
+  const TAU = Math.PI * 2;
+  const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
+
+  /* ---------- Shapes: each returns a list of target points ---------- */
+  // kind: 0 metal, 1 diamond, 2 pink stone
+  const pt = (x, y, z, kind = 0, n = null) => ({ x, y, z, kind, n });
+
+  function band(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = rnd(TAU), b = rnd(TAU), r = .095;
+      const nx = Math.cos(b) * Math.cos(a), ny = Math.cos(b) * Math.sin(a), nz = Math.sin(b);
+      out.push(pt(Math.cos(a) + r * nx, Math.sin(a) + r * ny - .22, r * nz * 1.5, 0, [nx, ny, nz]));
+    }
+    return out;
+  }
+
+  const lerp = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+
+  // Brilliant-cut stone: bright facet edges plus a light scatter on the faces
+  function gem(n, size, angle = 0, kind = 1, lift = .3) {
+    const ring = (count, r, y, off = 0) => Array.from({ length: count }, (_, i) => {
+      const a = (i + off) / count * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r];
+    });
+    const table = ring(8, .56, .46), girdle = ring(16, 1, 0), culet = [0, -.76, 0];
+    const edges = [], faces = [];
+    for (let i = 0; i < 8; i++) {
+      const t = table[i], u = table[(i + 1) % 8], g0 = girdle[i * 2], g1 = girdle[i * 2 + 1], g2 = girdle[(i * 2 + 2) % 16];
+      edges.push([t, u], [t, g0], [t, g1], [u, g1], [g0, culet]);
+      faces.push([t, g0, g1], [t, g1, u], [u, g1, g2], [g0, g1, culet], [g1, g2, culet]);
+    }
+    for (let i = 0; i < 16; i++) edges.push([girdle[i], girdle[(i + 1) % 16]]);
+
+    const base = 1.095 + lift * .75, cx = Math.sin(angle) * base, cy = Math.cos(angle) * base - .22;
+    const place = ([x, y, z]) => {
+      x *= size; y *= size; z *= size;
+      return pt(cx + x * Math.cos(angle) + y * Math.sin(angle), cy - x * Math.sin(angle) + y * Math.cos(angle), z, kind);
+    };
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const roll = Math.random();
+      if (roll < .72) { const e = edges[Math.random() * edges.length | 0]; out.push(place(lerp(e[0], e[1], Math.random()))); }
+      else if (roll < .9) { const f = faces[Math.random() * faces.length | 0]; out.push(place(lerp(lerp(f[0], f[1], Math.random()), f[2], Math.random()))); }
+      else {
+        // prongs holding the stone
+        const a = (Math.random() * 4 | 0) / 4 * TAU + TAU / 8, t = Math.random();
+        const p = place([Math.cos(a) * (.25 + t * .8), -.85 + t, Math.sin(a) * (.25 + t * .8)]); p.kind = 0; out.push(p);
+      }
+    }
+    return out;
+  }
+
+  function halo(n) {
+    const out = [], stones = 18;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.random() * stones | 0) / stones * TAU, b = rnd(TAU), r = .055 * Math.sqrt(Math.random());
+      out.push(pt(Math.cos(a) * .45 + Math.cos(b) * r, 1.1 + Math.sin(b) * r, Math.sin(a) * .45 + Math.cos(b * 3) * r * .4, 1));
+    }
+    return out;
+  }
+
+  function crown(n) {
+    const out = [], peaks = 7, R = .98;
+    const height = a => { const t = (a / TAU * peaks) % 1; return .22 + Math.pow(Math.abs(t - .5) * 2, 1.7) * .86; };
+    for (let i = 0; i < n; i++) {
+      const roll = Math.random();
+      let a = rnd(TAU), y, kind = 0, r = R;
+      if (roll < .26) y = Math.random() < .5 ? -.5 : -.26;                 // base rims
+      else if (roll < .46) y = rnd(-.26, -.5);                              // base wall
+      else if (roll < .68) y = -.26 + height(a);                            // zig-zag top edge
+      else if (roll < .82) y = -.26 + Math.random() * height(a);            // body of the points
+      else if (roll < .93) {                                                // jewels on the tips
+        const k = Math.random() * peaks | 0, b = rnd(TAU), c = rnd(1, -1), s = .1;
+        a = k / peaks * TAU;
+        out.push(pt(Math.cos(a) * R + Math.cos(b) * Math.sqrt(1 - c * c) * s, .93 + c * s, Math.sin(a) * R + Math.sin(b) * Math.sqrt(1 - c * c) * s, 1));
+        continue;
+      } else { a = (Math.random() * peaks | 0) / peaks * TAU + TAU / peaks / 2 + rnd(.055, -.055); y = -.38 + rnd(.075, -.075); kind = 2; r = R * 1.02; }
+      out.push(pt(Math.cos(a) * r, y, Math.sin(a) * r, kind, [Math.cos(a), 0, Math.sin(a)]));
+    }
+    return out;
+  }
+
+  function word(n, text) {
+    const c = document.createElement("canvas"), w = c.width = 900, h = c.height = 240, g = c.getContext("2d");
+    let size = 190;
+    const font = () => `italic 600 ${size}px "Cormorant Garamond", serif`;
+    g.font = font();
+    while (g.measureText(text).width > w - 60 && size > 40) { size -= 6; g.font = font(); }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#000"; g.fillText(text, w / 2, h / 2);
+    const data = g.getImageData(0, 0, w, h).data, hits = [];
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (data[(y * w + x) * 4 + 3] > 128) hits.push([x, y]);
+    if (!hits.length) return band(n);
+    const wide = Math.max(...hits.map(p => p[0])) - Math.min(...hits.map(p => p[0]));
+    const k = Math.min(2.9 / wide, .0075);
+    return Array.from({ length: n }, (_, i) => {
+      if (i > n * .93) { const a = rnd(TAU); return pt(Math.cos(a) * 1.7 + rnd(.05, -.05), Math.sin(a) * .8 + .12 + rnd(.05, -.05), 0, 1); }
+      const p = hits[Math.random() * hits.length | 0];
+      return pt((p[0] - w / 2 + rnd(1.6, -1.6)) * k, -(p[1] - h / 2 + rnd(1.6, -1.6)) * k + .12, rnd(.06, -.06), 0);
+    });
+  }
+
+  function build(shape, text) {
+    const n = COUNT, m = f => Math.round(n * f);
+    if (shape === "crown") return crown(n);
+    if (shape === "word") return word(n, text);
+    if (shape === "halo") return [...band(m(.55)), ...gem(m(.3), .31), ...halo(n - m(.55) - m(.3))];
+    if (shape === "three-stone") return [...band(m(.54)), ...gem(m(.24), .31), ...gem(m(.11), .19, -.46, 1, .2), ...gem(n - m(.54) - m(.24) - m(.11), .19, .46, 1, .2)];
+    if (shape === "toi-et-moi") return [...band(m(.56)), ...gem(m(.22), .27, -.27, 1), ...gem(n - m(.56) - m(.22), .27, .27, 2)];
+    return [...band(m(.62)), ...gem(n - m(.62), .38)];
+  }
+
+  /* ---------- Particles ---------- */
+  const dust = Array.from({ length: COUNT }, () => ({
+    x: rnd(4, -4), y: rnd(3, -3), z: rnd(4, -4), vx: 0, vy: 0, vz: 0,
+    k: rnd(.05, .018), size: rnd(2.2, 1), phase: rnd(TAU), to: pt(0, 0, 0)
+  }));
+  const stars = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), s: rnd(1.6, .4), p: rnd(TAU), v: rnd(.00018, .00004) }));
+
+  let metal = "#E8C77E", shape = "crown", yaw = 0, spin = 0, W = 0, H = 0, cx = 0, cy = 0, unit = 1;
+  let pointer = null, down = null, intro;
+
+  function burst(power = .16) {
+    if (calm) return;
+    for (const p of dust) { p.vx += rnd(power, -power); p.vy += rnd(power, -power); p.vz += rnd(power, -power); }
+  }
+
+  function morph(next, text) {
+    shape = next;
+    const targets = build(next, text);
+    for (let i = targets.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [targets[i], targets[j]] = [targets[j], targets[i]]; }
+    dust.forEach((p, i) => { p.to = targets[i]; if (calm) { p.x = p.to.x; p.y = p.to.y; p.z = p.to.z; } });
+    burst(.1);
+    if (calm) draw(0);
+  }
+
+  function resize() {
+    const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = box.width; H = box.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = W > 800;
+    cx = W * (wide ? .685 : .5);
+    const room = wide ? H - (W > 1100 ? 140 : 330) : H;   // space left above the control panel
+    unit = wide ? Math.max(90, Math.min(room / 3.15, W * .15)) : Math.min(W * .27, H * .27);
+    cy = wide ? room / 2 + unit * .17 : H * .55;
+    if (calm) draw(0);
+  }
+
+  /* ---------- Colour ---------- */
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  let palette = [];
+  function paint() {
+    const m = hex(metal);
+    const ramp = (rgb, i) => {
+      const t = i / 7, c = t < .75 ? rgb.map(v => v * (.28 + t * .96)) : rgb.map(v => v + (255 - v) * (t - .75) * 3.4);
+      return `rgb(${c.map(v => Math.min(255, v) | 0).join(",")})`;
+    };
+    palette = [m, [196, 232, 255], [255, 128, 168]].map(rgb => Array.from({ length: 8 }, (_, i) => ramp(rgb, i)));
+  }
+
+  /* ---------- Frame ---------- */
+  function draw(time) {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+
+    ctx.fillStyle = metal;
+    for (const s of stars) {
+      if (!calm) { s.y -= s.v; if (s.y < 0) s.y = 1; }
+      ctx.globalAlpha = .12 + .2 * (1 + Math.sin(time * .0015 + s.p)) / 2;
+      ctx.fillRect(s.x * W, s.y * H, s.s, s.s);
+    }
+
+    const facing = shape === "word";
+    if (!down && !calm) {
+      if (facing) { const goal = Math.round(yaw / TAU) * TAU + Math.sin(time * .0006) * .16; yaw += (goal - yaw) * .05; spin = 0; }
+      else { yaw += .0045 + spin; spin *= .94; }
+    }
+    const cos = Math.cos(yaw), sin = Math.sin(yaw), tilt = facing ? 0 : (shape === "crown" ? .3 : .22), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const flares = [], batches = Array.from({ length: 24 }, () => []);
+
+    for (const p of dust) {
+      const t = p.to;
+      if (!calm) {
+        p.vx = (p.vx + (t.x - p.x) * p.k) * .84; p.vy = (p.vy + (t.y - p.y) * p.k) * .84; p.vz = (p.vz + (t.z - p.z) * p.k) * .84;
+        p.x += p.vx; p.y += p.vy; p.z += p.vz;
+      }
+      const x = p.x * cos + p.z * sin, z0 = p.z * cos - p.x * sin;
+      const y = p.y * ct - z0 * st, z = z0 * ct + p.y * st;
+      const depth = 4.6 / (4.6 - z);
+      let sx = cx + x * unit * depth, sy = cy - y * unit * depth;
+
+      if (pointer && !down) {
+        const dx = sx - pointer.x, dy = sy - pointer.y, d2 = dx * dx + dy * dy;
+        if (d2 < 4900 && d2 > 1) { const f = (1 - d2 / 4900) * .02; p.vx += dx / 70 * f * cos; p.vz += dx / 70 * f * sin; p.vy -= dy / 70 * f; }
+      }
+
+      const twinkle = Math.sin(time * .003 + p.phase * 7);
+      let light;
+      if (t.n) {
+        const nx = t.n[0] * cos + t.n[2] * sin, nz = t.n[2] * cos - t.n[0] * sin;
+        const lambert = Math.max(0, nx * -.45 + t.n[1] * .62 + nz * .64);
+        light = .34 + Math.pow(lambert, 2) * .72;
+      } else light = (t.kind ? .42 : .55) + z * .2 + (t.kind ? Math.pow(Math.max(0, twinkle), 8) * .6 : 0);
+
+      const shade = Math.max(0, Math.min(7, (light + z * .07) * 7.5 | 0));
+      const s = p.size * depth * (unit > 140 ? 1.12 : .9);
+      batches[t.kind * 8 + shade].push(sx - s / 2, sy - s / 2, s);
+
+      if (t.kind && flares.length < 9 && twinkle > .996) flares.push([sx, sy, (twinkle - .996) * 250, t.kind]);
+    }
+
+    ctx.globalAlpha = .82;
+    batches.forEach((b, i) => {
+      if (!b.length) return;
+      ctx.fillStyle = palette[i / 8 | 0][i % 8]; ctx.beginPath();
+      for (let j = 0; j < b.length; j += 3) ctx.rect(b[j], b[j + 1], b[j + 2], b[j + 2]);
+      ctx.fill();
+    });
+
+    for (const [x, y, a, kind] of flares) {
+      const r = 5 + a * 17;
+      ctx.globalAlpha = a; ctx.strokeStyle = palette[kind][7]; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let visible = true, frame = 0;
+  function loop(time) { draw(time); frame = visible ? requestAnimationFrame(loop) : 0; }
+
+  /* ---------- Controls ---------- */
+  const press = (group, button) => group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+  const settings = document.getElementById("settings"), metals = document.getElementById("metals"), make = document.getElementById("make");
+
+  settings.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    clearTimeout(intro); press(settings, b); morph(b.dataset.shape);
+    make.href = b.dataset.shape === "crown" ? "design.html" : `design.html?style=${b.dataset.shape}`;
+  });
+  metals.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    metal = b.dataset.metal; press(metals, b); paint();
+    forge.style.setProperty("--metal", metal);
+    document.getElementById("metalName").textContent = b.getAttribute("aria-label");
+    burst(.05); if (calm) draw(0);
+  });
+  document.getElementById("nameForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const text = document.getElementById("name").value.trim(); if (!text) return;
+    clearTimeout(intro); press(settings, null); morph("word", text);
+    if (innerWidth <= 800) canvas.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const at = e => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  canvas.addEventListener("pointerdown", e => { down = { ...at(e), last: e.clientX, moved: 0 }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    pointer = e.pointerType === "mouse" ? at(e) : null;
+    if (!down) return;
+    const dx = e.clientX - down.last; down.last = e.clientX; down.moved += Math.abs(dx);
+    yaw += dx * .008; spin = dx * .003;
+    if (calm) draw(0);
+  });
+  const release = e => { if (down && down.moved < 6 && e.type === "pointerup") burst(.24); down = null; };
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+  canvas.addEventListener("pointerleave", () => pointer = null);
+
+  new ResizeObserver(resize).observe(canvas);
+  paint(); resize();
+  if (calm) { shape = "solitaire"; morph(shape); }
+  else {
+    morph("crown");
+    intro = setTimeout(() => morph("solitaire"), 3200);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !frame) frame = requestAnimationFrame(loop); }).observe(canvas);
+    frame = requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

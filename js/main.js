@@ -43,7 +43,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const logo = file => `<a class="logo" href="index.html"><img src="assets/brand/${file}.png" width="208" height="63" alt="Custom King NYC home"></a>`;
+const logo = file => `<a class="logo" href="index.html"><img src="assets/brand/${file}.png" width="426" height="66" alt="Custom King home"></a>`;
 
 /* ---------- Saved ring list ---------- */
 const store = {
@@ -86,7 +86,7 @@ function layout() {
       <div><h5>Explore</h5><ul>${NAV.slice(1).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
       <div><h5>Contact</h5><ul>${contact.length ? contact.map(c => `<li>${esc(c)}</li>`).join("") : "<li>Phone, email and address to be added</li>"}<li><a href="contact.html">Send an enquiry</a></li></ul></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} Custom King NYC</span><span>Photography and video are temporary placeholders.</span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} Custom King</span><span>Photography and video are temporary placeholders.</span></div>
   </div></footer>`;
 
   const burger = $(".burger"), nav = $("#nav");
@@ -94,16 +94,16 @@ function layout() {
 }
 
 /* ---------- Products ---------- */
-const card = (p, big) => `
+const card = (p, big, dir = R) => `
   <article class="card${big ? " big" : ""}" data-cat="${p.cat}">
-    <div class="card-media"><span class="tag">${p.tag}</span><img src="${R}${p.img}.webp" alt="${p.name}" loading="lazy"></div>
+    <div class="card-media"><span class="tag">${p.tag}</span><img src="${dir}${p.img}.webp" alt="${p.name}" loading="lazy"></div>
     <div class="card-body"><h3>${p.name}</h3><p>${p.text}</p>
       <button type="button" class="btn btn-line btn-sm btn-block add" data-add="${p.id}">Add to my list</button></div>
   </article>`;
 
 function products() {
   const featured = $("#featured");
-  if (featured) featured.innerHTML = PRODUCTS.slice(0, 9).map(p => card(p, p.big)).join("");
+  if (featured) featured.innerHTML = PRODUCTS.slice(0, 9).map(p => card(p, p.big, `${R}cream/`)).join(""); // Signature designs: #F4EFE2 photo backdrops
 
   const all = $("#collection");
   if (!all) return;

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Banner Ideas Preview | Custom King</title>
+<link rel="icon" href="assets/brand/preview/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --green: #013422; --bg: #F7F2E4; --surface: #EFE7D1; --ink: #231F20; --gold: #BB975C; --mint: #C7DCC8; --bar: 64px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+body { font: 300 16px/1.6 "Outfit", system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.bar { position: sticky; top: 0; z-index: 10; min-height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px clamp(16px, 3vw, 44px); background: var(--green); color: var(--surface); }
+.bar > img { width: 150px; height: auto; }
+.bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.bar nav a { padding: 8px 14px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; border: 1px solid transparent; }
+.bar nav a:hover, .bar nav a.on { border-color: var(--gold); }
+
+.tagline { padding: 14px clamp(16px, 3vw, 44px); background: var(--surface); border-block: 1px solid var(--ink); font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+.banner { min-height: clamp(560px, calc(100svh - var(--bar) - 50px), 760px); }
+h1 { font: 300 clamp(44px, 5.4vw, 92px)/1.04 "Cormorant Garamond", serif; }
+h1 em { display: block; font-weight: 300; }
+.eyebrow { display: block; margin-bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
+.lead { max-width: 44ch; margin-top: 20px; font-size: 17px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 16px 24px; border: 1px solid var(--green); font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: background .3s, color .3s; }
+.btn-solid { background: var(--green); color: var(--surface); }
+.btn-solid:hover { background: #023F29; }
+.btn-line { color: var(--ink); }
+.btn-line:hover { background: var(--surface); }
+.dark { background: var(--green); color: var(--surface); }
+.dark .btn-solid { background: var(--surface); border-color: var(--surface); color: var(--ink); }
+.dark .btn-solid:hover { background: var(--bg); }
+.dark .btn-line { border-color: var(--surface); color: var(--surface); }
+.dark .btn-line:hover { background: rgba(239,231,209,.12); }
+.copy { align-self: center; padding: 48px clamp(20px, 4vw, 84px); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+
+/* 1. Sketch to ring */
+.reveal { --x: 50%; position: relative; display: grid; place-items: center; min-height: 420px; background: var(--green); overflow: hidden; }
+.reveal .layer { position: absolute; inset: 0; display: grid; place-items: center; }
+.reveal .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.reveal .sketch { background: #EFE7D0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.reveal .line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--gold); pointer-events: none; }
+.reveal .line::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; transform: translate(calc(-1 * var(--x)), -50%); display: grid; place-items: center; width: 52px; height: 52px; background: var(--gold); color: var(--ink); font-size: 22px; letter-spacing: .1em; white-space: nowrap; }
+.reveal input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.reveal:focus-within .line::after { outline: 2px solid var(--surface); outline-offset: 3px; }
+.reveal small { position: absolute; bottom: 18px; padding: 7px 14px; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
+.reveal .l { left: 18px; background: var(--green); color: var(--surface); }
+.reveal .r { right: 18px; background: var(--surface); color: var(--ink); }
+
+/* 2. Workshop videos */
+.strips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--green); }
+.strips figure { position: relative; min-height: 420px; overflow: hidden; }
+.strips video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.strips figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 9px 14px; background: var(--surface); font-size: 13px; font-weight: 500; }
+.strips figcaption b { margin-right: 10px; font-size: 11px; font-weight: 500; }
+
+/* 3. Choose your ring in the banner */
+.pick { background: var(--bg); }
+.pick h1 { font-size: clamp(42px, 4.6vw, 76px); }
+.group { margin-top: 26px; border: 0; }
+.group legend { margin-bottom: 10px; font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; background: transparent; border: 1px solid rgba(35,31,32,.35); cursor: pointer; font-size: 13px; }
+.chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--surface); }
+.chips i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(35,31,32,.4); }
+.stage { position: relative; display: grid; place-items: center; min-height: 440px; background: var(--surface); overflow: hidden; }
+.stage img { position: absolute; inset: 0 0 56px; width: 100%; height: calc(100% - 56px); object-fit: contain; transition: opacity .35s ease-out, transform .5s ease-out, filter .35s; }
+.stage img.swap { opacity: 0; transform: translateY(20px); }
+.stage p { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: italic 400 28px/1.2 "Cormorant Garamond", serif; }
+
+/* 4. Magazine cover */
+.cover { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 44px 20px; text-align: center; overflow: hidden; }
+.cover::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(187,151,92,.5); pointer-events: none; }
+.cover .eyebrow { margin: 0; color: var(--gold); }
+.cover h1 { position: relative; font-size: clamp(54px, min(9vw, 18vh), 140px); line-height: .95; letter-spacing: -.01em; }
+.cover .ring { position: relative; z-index: 1; --size: min(86vw, 52vh, 440px); width: var(--size); aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+.cover h1 + .ring { margin: calc(var(--size) * -.22) 0 calc(var(--size) * -.14); }
+.cover h1.after { font-style: italic; color: var(--mint); font-size: clamp(40px, min(6vw, 12vh), 92px); z-index: 2; }
+.cover .actions { position: relative; z-index: 2; justify-content: center; }
+.hand { position: absolute; right: clamp(34px, 8vw, 150px); top: 50%; font: 500 28px/1.1 "Caveat", cursive; color: var(--gold); transform: rotate(-6deg); }
+
+@media (max-width: 900px) {
+  .bar > img { display: none; }
+  .split { grid-template-columns: 1fr; }
+  .split .media { order: -1; }
+  .reveal, .stage { min-height: 0; aspect-ratio: 1; }
+  .strips figure { min-height: 300px; }
+  .hand { display: none; }
+  .cover h1 + .ring { margin: -10% 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="assets/brand/preview/logo-ivory.png" width="426" height="66" alt="Custom King">
+  <nav aria-label="Banner ideas">
+    <a href="#idea1" class="on">1 · Sketch to ring</a>
+    <a href="#idea2">2 · Workshop</a>
+    <a href="#idea3">3 · Choose a ring</a>
+    <a href="#idea4">4 · Cover</a>
+  </nav>
+</header>
+
+<main>
+<section id="idea1">
+  <p class="tagline">Idea 1 · Sketch to ring · drag across the picture</p>
+  <div class="banner split">
+    <div class="copy">
+      <span class="eyebrow">Custom jewelry manufacturing</span>
+      <h1>Your dream,<em>our craftsmanship.</em></h1>
+      <p class="lead">From 3D CAD to finished piece in 5–7 business days, made under your name.</p>
+      <div class="actions"><a class="btn btn-solid" href="design.html">Start Your Custom Order</a><a class="btn btn-line" href="contact.html">Explore B2B Platform</a></div>
+    </div>
+    <div class="media reveal" id="reveal">
+      <div class="layer"><img src="assets/brand/preview/banner/banner-ring.webp" alt="Finished marquise diamond ring in yellow gold"></div>
+      <div class="layer sketch"><img src="assets/brand/preview/banner/banner-ring-sketch.webp" alt="Drawing of the same ring"></div>
+      <span class="line" aria-hidden="true"></span>
+      <small class="l" aria-hidden="true">Sketch</small><small class="r" aria-hidden="true">Finished</small>
+      <input type="range" min="0" max="100" value="50" aria-label="Reveal the sketch or the finished ring">
+    </div>
+  </div>
+</section>
+
+<section id="idea2">
+  <p class="tagline">Idea 2 · Workshop videos</p>
+  <div class="banner split">
+    <div class="copy">
+      <span class="eyebrow">Inside our workshop</span>
+      <h1>Made by hand,<em>not off a shelf.</em></h1>
+      <p class="lead">From 3D CAD to finished piece in 5–7 business days, made under your name.</p>
+      <div class="actions"><a class="btn btn-solid" href="design.html">Start Your Custom Order</a><a class="btn btn-line" href="contact.html">Explore B2B Platform</a></div>
+    </div>
+    <div class="media strips">
+      <figure><video muted loop playsinline preload="metadata" poster="assets/ref/bench-shape.webp" aria-label="Shaping"><source src="assets/ref/bench-shape.mp4" type="video/mp4"></video><figcaption><b>01</b>Shaping</figcaption></figure>
+      <figure><video muted loop playsinline preload="metadata" poster="assets/ref/bench-set.webp" aria-label="Setting"><source src="assets/ref/bench-set.mp4" type="video/mp4"></video><figcaption><b>02</b>Setting</figcaption></figure>
+      <figure><video muted loop playsinline preload="metadata" poster="assets/ref/bench-polish.webp" aria-label="Polishing"><source src="assets/ref/bench-polish.mp4" type="video/mp4"></video><figcaption><b>03</b>Polishing</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="idea3">
+  <p class="tagline">Idea 3 · Choose a ring in the banner · tap a style and a metal</p>
+  <div class="banner split pick">
+    <div class="copy">
+      <span class="eyebrow">Custom jewelry manufacturing</span>
+      <h1>Build yours<em>right here.</em></h1>
+      <fieldset class="group"><legend>Style</legend><div class="chips" id="styles"></div></fieldset>
+      <fieldset class="group"><legend>Metal</legend><div class="chips" id="metals"></div></fieldset>
+      <div class="actions"><a class="btn btn-solid" id="order" href="design.html">Order this ring</a><a class="btn btn-line" href="contact.html">Explore B2B Platform</a></div>
+    </div>
+    <div class="media stage">
+      <img id="ring" src="assets/brand/preview/banner/solitaire.webp" alt="Solitaire ring in yellow gold">
+      <p id="caption" aria-live="polite">Solitaire in yellow gold</p>
+    </div>
+  </div>
+</section>
+
+<section id="idea4">
+  <p class="tagline">Idea 4 · Magazine cover</p>
+  <div class="banner cover dark">
+    <span class="eyebrow">Custom jewelry manufacturing</span>
+    <h1>Your ring.</h1>
+    <img class="ring" src="assets/brand/preview/banner/east-west.webp" alt="East-west bezel ring in yellow gold">
+    <h1 class="after">Our bench.</h1>
+    <span class="hand" aria-hidden="true">made your way</span>
+    <div class="actions"><a class="btn btn-solid" href="design.html">Start Your Custom Order</a><a class="btn btn-line" href="contact.html">Explore B2B Platform</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 1. Sketch to ring
+const reveal = $("#reveal");
+reveal.querySelector("input").addEventListener("input", e => reveal.style.setProperty("--x", e.target.value + "%"));
+
+// 2. Videos play only while on screen
+const watch = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
+$$(".strips video").forEach(v => watch.observe(v));
+
+// 3. Choose a ring
+const STYLES = [["solitaire", "Solitaire"], ["vine", "Vine"], ["three-stone", "Three-stone"], ["east-west", "East-west"], ["cathedral", "Cathedral"]];
+const METALS = [["Yellow gold", "#D9BC79", "none"], ["White gold", "#DEDCD6", "grayscale(1) brightness(1.04)"], ["Rose gold", "#D9A48F", "hue-rotate(-20deg) saturate(.95)"]];
+let style = 0, metal = 0;
+function chips(box, names, dot, choose) {
+  box.innerHTML = names.map((n, i) => `<button type="button" aria-pressed="${i === 0}">${dot ? `<i style="background:${dot[i]}"></i>` : ""}${n}</button>`).join("");
+  [...box.children].forEach((b, i) => b.addEventListener("click", () => {
+    [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    choose(i);
+  }));
+}
+function label() {
+  const text = `${STYLES[style][1]} in ${METALS[metal][0].toLowerCase()}`;
+  $("#caption").textContent = text;
+  $("#ring").alt = text;
+  $("#ring").style.filter = METALS[metal][2];
+  $("#order").href = `design.html?style=${STYLES[style][0] === "vine" ? "halo" : STYLES[style][0]}`;
+}
+chips($("#styles"), STYLES.map(s => s[1]), null, i => {
+  style = i;
+  const ring = $("#ring");
+  ring.classList.add("swap");
+  setTimeout(() => { ring.src = `assets/brand/preview/banner/${STYLES[i][0]}.webp`; ring.decode().catch(() => {}).then(() => ring.classList.remove("swap")); label(); }, still ? 0 : 250);
+});
+chips($("#metals"), METALS.map(m => m[0]), METALS.map(m => m[1]), i => { metal = i; label(); });
+
+// Highlight the idea being viewed
+const links = $$(".bar nav a");
+const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+$$("main section").forEach(s => spy.observe(s));
+</script>
+</body>
+</html>

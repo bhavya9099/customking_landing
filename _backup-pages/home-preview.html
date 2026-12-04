@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Home Preview (Brand Guidelines) | Custom King</title>
+<meta name="description" content="Design your own engagement ring, wedding band or statement piece with Custom King.">
+<meta name="theme-color" content="#013422">
+<link rel="icon" type="image/png" href="assets/brand/preview/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Based on css/style.css; image paths are relative to the site root */
+:root {
+  --black: #013422;
+  --gold: #BB975C;
+  --soft-gold: #EFE7D1;
+  --ivory: #EFE7D1;
+  --white: #F7F2E4;
+  --grey: rgba(1,52,34,.8);
+  --line: rgba(1,52,34,.16);
+  --gold-ink: #013422; /* darker shade of Champagne Gold, only for readable text on light backgrounds */
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --radius: 10px;
+  --wrap: calc(1500px + var(--pad) * 2); /* 1500px of content */
+  --pad: clamp(18px, 3.2vw, 44px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { font-family: var(--sans); color: var(--black); background: var(--white); line-height: 1.6; font-size: 15px; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.wrap-wide { max-width: calc(1600px + var(--pad) * 2); } /* Signature designs section */
+.bg-ivory { background: var(--ivory); }
+.bg-mist { background: #F7F2E4; }
+.bg-cream { background: #EFE7D1; } /* Signature designs section */
+.bg-black { background: var(--black); color: var(--white); }
+.bg-black.bg-slate { background: #013422; } /* workshop videos and "Why" sections */
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.06; letter-spacing: -.01em; }
+h1 { font-size: clamp(42px, 6vw, 78px); }
+h2 { font-size: clamp(34px, 4.2vw, 56px); }
+h3 { font-size: 25px; }
+h1 em, h2 em { font-weight: 500; color: var(--gold-ink); }
+.bg-black h1 em, .bg-black h2 em, .hero h1 em, .page-hero h1 em { color: var(--gold); }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 16px; display: block; }
+.bg-black .eyebrow, .hero .eyebrow, .page-hero .eyebrow { color: var(--gold); }
+.lead { font-size: 16.5px; color: var(--grey); max-width: 54ch; }
+.bg-black .lead { color: rgba(239,231,209,.72); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 26px; border-radius: 99px; border: 1px solid transparent; font-weight: 500; font-size: 14px; transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: #013422; color: var(--white); }
+.btn-gold:hover { background: #012A1B; box-shadow: 0 12px 28px rgba(34,56,68,.35); }
+.hero .btn-gold, .bg-black .btn-gold { border-color: rgba(239,231,209,.65); } /* keeps the button visible on dark backgrounds */
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-dark:hover { background: var(--gold); color: var(--black); }
+.btn-line { border-color: var(--line); background: var(--white); color: var(--black); }
+.btn-line:hover { border-color: var(--gold); }
+.btn-ghost { border-color: rgba(239,231,209,.45); color: var(--white); }
+.btn-ghost:hover { background: rgba(239,231,209,.12); border-color: var(--soft-gold); }
+.btn-sm { min-height: 40px; padding: 8px 18px; font-size: 13px; }
+.btn-block { width: 100%; }
+.btn .arrow { display: grid; place-items: center; width: 30px; height: 30px; margin-right: -14px; border-radius: 50%; background: var(--black); color: var(--gold); }
+.btn-gold .arrow { background: var(--white); color: #013422; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* Header */
+.topbar { background: #013422; color: var(--white); }
+.topbar p { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 6px var(--pad); font-family: "Jost", var(--sans); font-size: 14px; text-align: center; }
+.topbar svg { width: 11px; height: 15px; flex: none; fill: #BB975C; }
+.header { position: sticky; top: 0; z-index: 50; background: var(--white); color: var(--black); border-bottom: 1px solid var(--line); box-shadow: 0 6px 20px rgba(1,52,34,.06); }
+.header .wrap { display: flex; align-items: center; gap: 28px; height: 80px; }
+.logo { display: inline-flex; flex: none; }
+.logo img { width: auto; height: 32px; }
+.nav { display: flex; gap: 28px; margin-left: 20px; font-size: 14px; font-weight: 500; }
+.nav a { position: relative; padding-block: 8px; color: rgba(1,52,34,.75); }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
+.nav a:hover, .nav a[aria-current] { color: var(--black); }
+.nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
+.header-tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.list-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--black); white-space: nowrap; }
+.list-pill i { font-style: normal; min-width: 22px; height: 22px; border-radius: 99px; background: #013422; color: var(--white); display: grid; place-items: center; font-size: 11px; font-weight: 500; }
+.burger { display: none; width: 44px; height: 44px; color: var(--black); font-size: 24px; }
+
+/* Desktop: menu sits in the exact centre, logo left, buttons right */
+@media (min-width: 1101px) {
+  .header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .header .logo { justify-self: start; }
+  .nav { margin-left: 0; }
+  .header-tools { justify-self: end; margin-left: 0; }
+}
+
+/* Home hero */
+.hero { position: relative; background: var(--black); color: var(--white); overflow: hidden; min-height: min(660px, calc(100vh - 110px)); display: flex; align-items: center; }
+.hero-art { position: absolute; top: 0; right: 0; width: 80%; height: 100%; object-fit: cover; object-position: right 55%; filter: saturate(.85) brightness(.95); animation: drift 16s ease-in-out infinite alternate; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--black) 21%, rgba(1,52,34,.85) 38%, rgba(1,52,34,.1) 62%, rgba(1,52,34,.15)), linear-gradient(0deg, var(--black), transparent 24%); }
+.hero .wrap { position: relative; z-index: 1; padding-block: 72px; }
+.hero-copy { max-width: 610px; }
+.hero h1 { margin-bottom: 22px; }
+.hero p { color: rgba(239,231,209,.78); font-size: 17px; max-width: 46ch; }
+.chip { display: inline-block; border: 1px solid rgba(187,151,92,.5); border-radius: 99px; padding: 7px 16px; margin-bottom: 26px; }
+.hero .chip.eyebrow { margin-bottom: 26px; display: inline-block; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+.stats { background: var(--black); color: var(--white); border-top: 1px solid rgba(187,151,92,.25); }
+.stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+.stat { padding: 24px 20px; border-left: 1px solid rgba(187,151,92,.18); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat strong { display: block; font-family: var(--serif); font-size: 25px; color: var(--soft-gold); line-height: 1.15; }
+.stat span { font-size: 12.5px; color: rgba(239,231,209,.6); }
+
+/* Section head */
+.head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+.head-center { display: block; text-align: center; }
+.head-center .lead { margin: 16px auto 0; }
+
+/* Product grid */
+.products { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 16px; }
+.card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .3s, box-shadow .3s, transform .3s; }
+.card:hover { border-color: var(--gold); box-shadow: 0 22px 44px rgba(1,52,34,.1); transform: translateY(-4px); }
+.card-media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--ivory); flex: 1 0 auto; }
+.card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card:hover .card-media img { transform: scale(1.07); }
+.tag { position: absolute; z-index: 1; left: 12px; top: 12px; background: rgba(1,52,34,.88); color: var(--soft-gold); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; }
+.card-body { padding: 16px; }
+.card-body h3 { font-size: 21px; margin-bottom: 4px; }
+.card-body p { font-size: 13px; color: var(--grey); margin-bottom: 14px; min-height: 42px; }
+.card.big { grid-column: span 2; grid-row: span 2; }
+.card.big h3 { font-size: 31px; }
+.card.big p { min-height: 0; }
+.add[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: var(--soft-gold); }
+
+.tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 16px 20px; background: var(--white); border: 1px dashed var(--gold); border-radius: var(--radius); }
+.tray p { font-size: 13.5px; color: var(--grey); }
+.tray .eyebrow { display: inline; margin: 0 12px 0 0; }
+
+/* Category row */
+.cats { display: grid; grid-template-columns: 180px repeat(7, 1fr); gap: 12px; align-items: center; }
+.cats h3 { font-size: 30px; }
+.cat figure { aspect-ratio: 1; background: #231F20; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: border-color .3s; }
+.cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.cat:hover figure { border-color: var(--gold); }
+.cat:hover img { transform: scale(1.12); }
+.cat span { display: block; font-size: 12.5px; font-weight: 500; margin-top: 8px; }
+
+/* Styles section */
+.split { display: grid; grid-template-columns: .8fr 1.6fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+.media-frame { position: relative; border-radius: 14px; overflow: hidden; background: var(--black); }
+.media-frame video, .media-frame > img { width: 100%; height: 100%; object-fit: cover; }
+.split .media-frame.tall { aspect-ratio: 9/15; max-height: 600px; width: 100%; }
+.styles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 30px; }
+.style-btn { text-align: center; font-size: 11.5px; font-weight: 500; }
+.style-btn img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--white); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 7px; transition: border-color .25s, transform .25s; }
+.style-btn:hover img { transform: translateY(-3px); border-color: var(--gold); }
+.style-btn[aria-pressed="true"] img { border: 2px solid var(--gold); }
+.style-stage { display: grid; grid-template-columns: 200px 1fr; gap: 0; margin-top: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.style-stage > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.style-stage div { padding: 22px 24px; align-self: center; }
+.style-stage p { color: var(--grey); font-size: 14px; margin: 6px 0 12px; }
+.style-stage a { font-weight: 500; color: var(--gold-ink); font-size: 14px; }
+.specs { margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.specs div { display: grid; grid-template-columns: 160px 1fr; border-top: 1px solid var(--line); font-size: 13.5px; }
+.specs div:first-child { border-top: 0; }
+.specs dt { padding: 12px 16px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); border-right: 1px solid var(--line); align-self: stretch; }
+.specs dd { padding: 12px 16px; }
+
+/* Bench videos */
+.bench { display: grid; grid-template-columns: .9fr 2.1fr; gap: 44px; align-items: center; }
+.reels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.reel { position: relative; aspect-ratio: 9/15; border-radius: 12px; overflow: hidden; border: 1px solid rgba(187,151,92,.28); transition: transform .35s, border-color .35s; }
+.reel:hover { transform: translateY(-8px); border-color: var(--gold); }
+.reel video { width: 100%; height: 100%; object-fit: cover; }
+.reel span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(1,52,34,.82); border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 500; }
+.reel b { font-family: var(--mono); color: var(--gold); font-size: 10px; margin-right: 7px; }
+
+/* Process */
+.process { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+.process .media-frame { aspect-ratio: 4/3; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); color: var(--black); }
+.step { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .25s; }
+.step:nth-child(2n) { border-right: 0; }
+.step:nth-child(n+3) { border-bottom: 0; }
+.step:hover { background: var(--ivory); }
+.step small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--gold-ink); }
+.step h4 { font-size: 22px; margin: 6px 0 4px; }
+.step p { font-size: 13px; color: var(--grey); }
+.bg-black .steps { background: #012A1B; border-color: rgba(187,151,92,.25); color: var(--white); }
+.bg-black .step { border-color: rgba(187,151,92,.25); }
+.bg-black .step:hover { background: #023F29; }
+.bg-black .step small { color: var(--gold); }
+.bg-black .step p { color: rgba(239,231,209,.65); }
+
+/* Diamonds */
+.gems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tile { position: relative; display: block; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: var(--black); color: var(--white); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+.tile:hover img { transform: scale(1.08); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,52,34,.94), transparent 58%); }
+.tile div { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; }
+.tile h3 { color: var(--soft-gold); margin-bottom: 4px; }
+.tile p { font-size: 12.5px; color: rgba(239,231,209,.75); line-height: 1.5; }
+
+/* Why */
+.occasions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.occasion { display: flex; flex-direction: column; background: var(--white); color: var(--black); border-radius: 16px; overflow: hidden; border: 1px solid rgba(187,151,92,.35); transition: transform .35s, box-shadow .35s, border-color .35s; }
+.occasion:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 28px 50px rgba(35,31,32,.35); }
+.occasion figure { aspect-ratio: 5/4; overflow: hidden; background: var(--ivory); }
+.occasion img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+.occasion:hover img { transform: scale(1.06); }
+.occasion > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-top: 3px solid var(--gold); }
+.occasion h3 { font-size: 29px; }
+.occasion p { font-size: 13.5px; color: var(--grey); }
+.occasion i { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: #013422; color: var(--soft-gold); transition: background .3s, color .3s; }
+.occasion:hover i { background: var(--gold); color: var(--black); }
+.perks { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+.perk { display: flex; gap: 16px; align-items: flex-start; padding: 24px 22px; border-radius: 14px; background: rgba(239,231,209,.055); border: 1px solid rgba(239,231,209,.18); transition: background .3s, border-color .3s, transform .3s; }
+.perk:hover { background: rgba(239,231,209,.1); border-color: var(--gold); transform: translateY(-4px); }
+.perk svg { flex: none; width: 48px; height: 48px; padding: 11px; border-radius: 50%; border: 1px solid rgba(187,151,92,.55); fill: none; stroke: var(--soft-gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.perk h4 { font-size: 21px; margin-bottom: 4px; color: var(--white); }
+.perk p { font-size: 13.5px; line-height: 1.55; color: rgba(239,231,209,.8); }
+
+/* Forms */
+.enquiry { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.numbered { list-style: none; margin-top: 30px; display: grid; gap: 18px; counter-reset: n; }
+.numbered li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.numbered li::before { content: counter(n); width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-ink); display: grid; place-items: center; font-size: 12px; font-weight: 500; }
+.bg-black .numbered li::before { color: var(--gold); }
+.numbered b { display: block; }
+.numbered span { color: var(--grey); font-size: 13.5px; }
+.form { background: var(--white); color: var(--black); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: clamp(20px, 3vw, 34px); box-shadow: 0 26px 60px rgba(1,52,34,.08); }
+.form h3 { margin-bottom: 20px; font-size: 29px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; gap: 5px; font-size: 12.5px; font-weight: 500; }
+.field.full, .fields .full { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { width: 100%; font-weight: 400; font-size: 14px; border: 1px solid var(--line); border-radius: 7px; padding: 12px; background: var(--white); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(187,151,92,.22); }
+fieldset { border: 0; margin: 18px 0 0; min-width: 0; }
+legend { font-size: 12.5px; font-weight: 500; margin-bottom: 9px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { cursor: pointer; }
+.pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills span { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 8px 15px; font-size: 13px; transition: .2s; user-select: none; }
+.pills label:hover span { border-color: var(--gold); }
+.pills input:checked + span { background: var(--black); border-color: var(--black); color: var(--soft-gold); }
+.pills input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.form .btn[type="submit"] { margin-top: 22px; }
+.result { margin-top: 16px; padding: 16px; background: var(--ivory); border: 1px solid #013422; border-radius: 8px; font-size: 13px; }
+.result pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; margin: 10px 0 12px; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: .8fr 1.4fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+.faq details[open] { border-color: var(--gold); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold-ink); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 22px 20px; color: var(--grey); font-size: 14px; }
+
+/* Inner pages */
+.page-hero { position: relative; background: var(--black); color: var(--white); overflow: hidden; }
+.page-hero > img { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; object-position: right center; opacity: .75; }
+.page-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--black) 32%, rgba(1,52,34,.55) 62%, rgba(1,52,34,.1)); }
+.page-hero .wrap { position: relative; z-index: 1; padding-block: clamp(56px, 8vw, 100px); }
+.page-hero h1 { font-size: clamp(40px, 5vw, 64px); max-width: 13ch; }
+.page-hero p { margin-top: 18px; color: rgba(239,231,209,.75); max-width: 44ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.filters button { border: 1px solid var(--line); background: var(--white); border-radius: 99px; padding: 10px 18px; font-size: 13px; font-weight: 500; }
+.filters button[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: var(--soft-gold); }
+
+/* Designer */
+.designer { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.preview { position: sticky; top: 96px; width: 100%; max-width: 580px; }
+.preview-stage { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--white); border: 1px solid #013422; position: relative; }
+.preview-stage img { width: 100%; height: 100%; object-fit: cover; transition: filter .45s, opacity .25s; }
+.engrave { position: absolute; left: 14px; right: 14px; bottom: 14px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--gold-ink); overflow-wrap: anywhere; }
+.summary { margin-top: 14px; background: var(--black); color: var(--white); border-radius: var(--radius); padding: 20px 22px; }
+.summary h3 { color: var(--soft-gold); margin-bottom: 10px; }
+.summary dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.summary dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.summary dd { font-size: 13.5px; }
+.note { font-size: 12px; color: var(--grey); margin-top: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(35,31,32,.2); }
+.designer .styles { grid-template-columns: repeat(4, 1fr); margin: 0; }
+.range { display: flex; align-items: center; gap: 14px; }
+.range input { flex: 1; accent-color: var(--gold); }
+.range output { font-weight: 500; min-width: 62px; text-align: right; }
+
+/* CTA + footer */
+.cta { text-align: center; }
+.cta .lead { margin: 16px auto 0; }
+.cta .actions { justify-content: center; }
+.footer { background: #012A1B; color: rgba(239,231,209,.65); font-size: 13px; border-top: 1px solid rgba(187,151,92,.3); }
+.footer .cols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 36px; padding-block: 60px 40px; }
+.footer .logo { margin-bottom: 16px; }
+.footer .logo img { height: 36px; }
+.footer h5 { font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.footer ul { list-style: none; display: grid; gap: 8px; }
+.footer li a:hover { color: var(--soft-gold); }
+.footer .legal { border-top: 1px solid rgba(239,231,209,.1); padding-block: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; }
+
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) {
+  .nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; display: none; flex-direction: column; gap: 0; background: var(--white); padding: 8px var(--pad) 18px; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(1,52,34,.1); }
+  .nav.open { display: flex; }
+  .nav a { padding-block: 13px; }
+  .burger { display: block; }
+  .stats .wrap { grid-template-columns: repeat(3, 1fr); }
+  .stat:nth-child(4) { border-left: 0; padding-left: 0; }
+  .products { grid-template-columns: repeat(3, 1fr); }
+  .cats { grid-template-columns: repeat(4, 1fr); }
+  .cats h3 { grid-column: 1 / -1; }
+  .split, .bench { grid-template-columns: 1fr; }
+  .perks { grid-template-columns: repeat(2, 1fr); }
+  .split .media-frame.tall { aspect-ratio: 16/11; }
+  .styles { grid-template-columns: repeat(4, 1fr); }
+  .gems { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .head, .process, .enquiry, .faq, .designer { grid-template-columns: 1fr; gap: 28px; }
+  .preview { position: static; }
+  .hero { align-items: flex-end; min-height: 620px; }
+  .hero-art { width: 100%; height: 58%; object-position: 78% center; }
+  .hero::after { background: linear-gradient(0deg, var(--black) 44%, rgba(1,52,34,.1) 80%); }
+  .hero .wrap { padding-block: 270px 44px; }
+  .page-hero > img { width: 100%; opacity: .35; }
+  .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 10px; }
+  .reel { flex: 0 0 58%; scroll-snap-align: start; }
+  .occasions { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+  .footer .cols { grid-template-columns: 1fr 1fr; }
+  .footer .cols > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .logo img { height: 24px; }
+  .header .wrap { gap: 10px; }
+  .header-tools .btn { display: none; }
+  .stats .wrap { grid-template-columns: 1fr 1fr; }
+  .stat, .stat:nth-child(4) { border-left: 0; padding: 16px 8px 16px 0; }
+  .products { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card.big { grid-column: span 2; grid-row: auto; }
+  .card:not(.big) .card-body { padding: 12px; }
+  .card:not(.big) h3 { font-size: 17px; }
+  .card:not(.big) p { display: none; }
+  .card .btn-sm { padding-inline: 8px; }
+  .cats { grid-template-columns: repeat(3, 1fr); }
+  .styles, .designer .styles { grid-template-columns: repeat(4, 1fr); }
+  .style-stage { grid-template-columns: 1fr; }
+  .style-stage > img { aspect-ratio: 16/10; }
+  .specs div { grid-template-columns: 1fr; }
+  .specs dt { border-right: 0; padding-bottom: 0; }
+  .steps, .fields, .perks { grid-template-columns: 1fr; }
+  .step, .step:nth-child(n+3) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Designer style tiles (radio inputs) */
+.designer .styles.pills label { cursor: pointer; }
+.designer .styles input:checked + img { border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(187,151,92,.25); }
+.designer .styles input:focus-visible + img { outline: 2px solid var(--black); outline-offset: 2px; }
+.designer .styles.pills { display: grid; }
+.designer .styles label { position: relative; }
+
+/* Signature designs section buttons */
+.bg-cream .btn { background: #013422; border-color: #013422; color: #F7F2E4; }
+.bg-cream .btn:hover { background: #02482F; border-color: #02482F; box-shadow: 0 12px 28px rgba(1,52,34,.28); }
+.bg-cream .btn[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.bg-cream .tray { background: #013422; border-color: #BB975C; }
+.bg-cream .tray p, .bg-cream .tray .eyebrow { color: #F7F2E4; }
+.bg-cream .tray .btn { background: #EFE7D1; border-color: #EFE7D1; color: #013422; }
+.bg-cream .tray .btn:hover { background: #F7F2E4; border-color: #F7F2E4; }
+.bg-cream h2 { color: #231F20; } /* Onyx Black */
+.bg-cream .card-media { background: #F4EFE2; } /* product photo backdrop */
+#featured .card-media img { object-fit: contain; } /* whole ring stays visible, also in the tall card */
+
+/* ===== Custom King brand guidelines ===== */
+:root { --radius: 0px; --serif: "Cormorant Garamond", Georgia, serif; --sans: "Outfit", Arial, sans-serif; --mono: "Outfit", Arial, sans-serif; --note: "Caveat", cursive; }
+body { background: #F7F2E4; color: #013422; font-weight: 300; font-size: 16px; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: 0; }
+h5, strong, b, legend, summary, .field { font-weight: 500; }
+h1 em, h2 em { font-weight: 400; }
+.eyebrow, .step small, .specs dt, .footer h5 { font-weight: 500; font-size: 11px; letter-spacing: .3em; }
+.eyebrow { color: #687351; }
+.bg-cream .eyebrow, .tray .eyebrow { color: #013422; }
+.bg-black .eyebrow { color: #BB975C; }
+.lead { font-weight: 300; font-size: 17px; }
+img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .reel, .reel span, .cat figure, .style-btn img, .style-stage, .specs, .steps, .tray, .tag,
+.field input, .field select, .field textarea, .pills span, .result, .list-pill i, .numbered li::before, .occasion i, .perk svg, .btn { border-radius: 0 !important; }
+
+/* Buttons: sharp, quiet, tracked caps */
+.btn, .bg-cream .btn { font-weight: 500; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; padding: 17px 28px; min-height: 50px; box-shadow: none; }
+.btn-sm, .bg-cream .btn-sm { padding: 12px 18px; min-height: 42px; font-size: 11px; }
+.btn:hover, .bg-cream .btn:hover { transform: none; box-shadow: none; }
+.btn .arrow { display: none; }
+.btn-gold, .btn-dark { background: #013422; border-color: #013422; color: #EFE7D1; }
+.btn-gold:hover, .btn-dark:hover { background: #023F29; border-color: #023F29; color: #EFE7D1; }
+.btn-line { background: transparent; border-color: #013422; color: #013422; }
+.btn-line:hover { background: #EFE7D1; border-color: #013422; }
+.bg-black .btn-gold { background: #EFE7D1; border-color: #EFE7D1; color: #013422; }
+.bg-black .btn-gold:hover { background: #F7F2E4; color: #013422; }
+.bg-cream .tray .btn:hover { color: #013422; }
+.style-stage a { text-decoration: underline; text-underline-offset: 5px; font-weight: 500; }
+
+/* Header */
+.topbar p { font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #EFE7D1; }
+.header { background: #F7F2E4; box-shadow: none; }
+.nav { font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; gap: 24px; white-space: nowrap; }
+.list-pill { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+
+/* Hero: ivory text panel beside a warm photograph */
+.bhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); min-height: max(540px, calc(100vh - 262px)); background: #F7F2E4; }
+.bhero-copy { align-self: center; padding: 36px clamp(24px, 3.2vw, 84px); }
+.bhero .btn { padding-inline: 22px; letter-spacing: .16em; }
+.bhero .actions { margin-top: 24px; }
+.bhero h1 { font-weight: 300; font-size: clamp(46px, min(5.6vw, 10vh), 96px); line-height: 1.04; letter-spacing: -.01em; margin-bottom: 22px; }
+.bhero h1 em { display: block; color: #013422; font-weight: 300; }
+.bhero p { max-width: 44ch; font-size: 18px; line-height: 29px; }
+/* Hero picture: drag between the sketch and the finished ring */
+.s2r { --x: 50%; position: relative; min-height: 420px; background: #013422; overflow: hidden; }
+.s2r img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.s2r-sketch { position: absolute; inset: 0; background: #EFE7D0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.s2r-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: #BB975C; pointer-events: none; }
+.s2r-line::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; transform: translate(calc(-1 * var(--x)), -50%); display: grid; place-items: center; width: 52px; height: 52px; background: #BB975C; color: #231F20; font-size: 22px; letter-spacing: .1em; white-space: nowrap; }
+.s2r input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.s2r:focus-within .s2r-line::after { outline: 2px solid #EFE7D1; outline-offset: 3px; }
+.s2r small { position: absolute; bottom: 18px; padding: 7px 14px; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
+.s2r-l { left: 18px; background: #013422; color: #EFE7D1; }
+.s2r-r { right: 18px; background: #EFE7D1; color: #231F20; }
+
+/* Sections */
+.bg-mist, .bg-ivory { background: #F7F2E4; }
+.bg-cream, .section:has(.process), #enquiry { background: #EFE7D1; }
+.bg-black, .bg-black.bg-slate { background: #013422; }
+.card, .style-stage, .specs, .form, .faq details, .steps, .occasion { background: #F7F2E4; }
+.card:hover { transform: none; box-shadow: 3px 3px 3px rgba(35,31,32,.25); }
+.reel:hover, .occasion:hover, .perk:hover, .style-btn:hover img { transform: none; box-shadow: none; }
+.tag { background: #013422; color: #EFE7D1; letter-spacing: .2em; }
+.style-btn { font-weight: 400; }
+.hand { display: block; margin-top: 22px; font: 500 28px/30px var(--note); color: #BB975C; }
+.perk h4, .bg-black h3 { color: #EFE7D1; }
+.occasion h3 { color: #013422; }
+.occasion i { background: #013422; color: #EFE7D1; }
+.occasion:hover i { background: #023F29; color: #EFE7D1; }
+.occasion > div { border-top-width: 1px; }
+.form { border-width: 1px; box-shadow: none; }
+.field input, .field select, .field textarea { background: transparent; border: 0; border-bottom: 1px solid #013422; padding: 10px 0; font-weight: 300; font-size: 15px; }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 1px 0 #013422; border-color: #013422; }
+.field textarea::placeholder { color: #687351; }
+.pills span { border-color: rgba(1,52,34,.35); }
+.pills input:checked + span { background: #013422; border-color: #013422; color: #EFE7D1; }
+.footer { background: #013422; color: rgba(239,231,209,.75); font-size: 14px; }
+.js .reveal { transform: translateY(20px); transition: opacity .6s ease-out, transform .6s ease-out; }
+.js .reveal.in { transform: none; }
+
+@media (max-width: 1320px) and (min-width: 1101px) { .nav { gap: 16px; letter-spacing: .12em; } .list-pill { letter-spacing: .08em; } }
+@media (max-width: 800px) {
+  .bhero { grid-template-columns: 1fr; min-height: 0; }
+  .s2r { order: -1; min-height: 0; aspect-ratio: 1; }
+  .bhero-copy { padding: 36px var(--pad) 40px; }
+}
+/* Shop by custom: one compact row. Black photo backdrops melt into green tiles (screen blend). */
+.cx { background: #F4EFE2; padding-block: 50px; }
+.cx-grid { display: grid; grid-template-columns: 170px repeat(8, minmax(0, 1fr)); gap: 12px; align-items: center; }
+.cx h2 { font-weight: 300; font-size: 36px; line-height: 1.05; }
+.cx h2 em { display: block; }
+.cx-row-wrap { display: contents; }
+.cx-tile { min-width: 0; text-align: center; }
+.cx-tile figure { aspect-ratio: 1; overflow: hidden; background: #013422; isolation: isolate; border: 1px solid transparent; transition: border-color .3s; }
+.cx-tile img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; transition: transform .6s ease-out; }
+.cx-tile.paper img { mix-blend-mode: normal; }
+.cx-tile span { display: inline-block; margin-top: 10px; padding-bottom: 3px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid transparent; transition: border-color .3s; }
+.cx-tile:hover figure, .cx-tile:focus-visible figure { border-color: #BB975C; }
+.cx-tile:hover img { transform: scale(1.08); }
+.cx-tile:hover span, .cx-tile:focus-visible span { border-color: #BB975C; }
+@media (max-width: 1200px) {
+  .cx-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .cx h2 { grid-column: 1 / -1; }
+  .cx h2 em { display: inline; }
+}
+@media (max-width: 800px) {
+  .cx { padding-block: 50px; }
+  .cx-grid { display: block; }
+  .cx h2 { margin-bottom: 16px; font-size: 32px; }
+  .cx-row-wrap { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .cx-tile { flex: 0 0 31%; scroll-snap-align: start; }
+}
+/* Setting styles: same layout as before, photos fitted to each box */
+#stylePicker .style-btn img, #styleImg { background: #F4EFE2; object-fit: cover; }
+.section.bg-cream { padding-block: 60px; } /* Signature designs: space above and below */
+/* Top bar and header colours */
+.topbar { background: #EFE7D1; }
+.topbar p { color: #231F20; font-weight: 500; }
+.topbar svg { fill: #231F20; }
+.header { background: #013422; border-bottom-color: rgba(239,231,209,.16); }
+.nav a, .nav a:hover, .nav a[aria-current], .header .list-pill { color: #EFE7D1; }
+@media (max-width: 1100px) { .nav a, .nav a:hover, .nav a[aria-current] { color: #231F20; } } /* the drop-down menu is ivory */
+.header .btn-gold, .header .btn-gold:hover { background: #EFE7D1; border-color: #EFE7D1; color: #231F20; }
+.header .burger { color: #EFE7D1; }
+.bhero .eyebrow { color: #231F20; font-weight: 500; } /* same as the top bar text */
+.bhero p { color: #231F20; }
+.bhero .btn-line, .bhero .btn-line:hover { color: #231F20; }
+.section.bg-cream .head .lead { color: #231F20; }
+#featured .card-body h3 { font-size: 25px; margin-bottom: 5px; font-weight: 500; } /* Signature designs: product headings */
+@media (max-width: 560px) { #featured .card:not(.big) .card-body h3 { font-size: 18px; margin-bottom: 8px; } } /* two cards per row on phones */
+.cx h2, .cx h2 em { color: #231F20; }
+.section:has(#stylePicker) .eyebrow { color: #231F20; } /* Engagement settings label */
+.section:has(#stylePicker) .lead { color: #231F20; }
+.specs, .specs div, .specs dt { border-color: #231F20; } /* Engagement settings table */
+.style-stage { border-color: #231F20; }
+.cx { border: 1px solid #231F20; } /* Shop by custom: border on all four sides */
+.cx-tile.paper figure { background: transparent; } /* no dark edge around the sketch photo */
+.reel span, .reel span b { color: #231F20; } /* workshop video labels */
+.reel span { background: #EFE7D1; }
+.section:has(.process) .eyebrow { color: #231F20; } /* How custom works label */
+.bhero { border-bottom: 20px solid #F7F2E4; } /* space between the banner and Signature designs */
+.occasions + .perks { margin-top: 48px; } /* space between the occasion cards and the feature boxes */
+.section:has(.perks) { padding-bottom: 60px; } /* Why Custom King: space below the feature boxes */
+#enquiry { padding-block: 60px; } /* Start here: space above and below */
+.section:has(.faq) { padding-block: 60px; } /* FAQ: space above and below */
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main>
+<section class="bhero">
+<div class="bhero-copy">
+<span class="eyebrow">Custom jewelry manufacturing</span>
+<h1>Your dream,<em>our craftsmanship.</em></h1>
+<p>From 3D CAD to finished piece in 5–7 business days, made under your name.</p>
+<div class="actions"><a class="btn btn-gold" href="design.html">Start Your Custom Order</a><a class="btn btn-line" href="contact.html">Explore B2B Platform</a></div>
+</div>
+<div class="s2r" id="s2r">
+<img src="assets/brand/preview/banner/banner-ring.webp" alt="Finished marquise diamond ring in yellow gold" fetchpriority="high">
+<div class="s2r-sketch"><img src="assets/brand/preview/banner/banner-ring-sketch.webp" alt="Drawing of the same ring"></div>
+<span class="s2r-line" aria-hidden="true"></span>
+<small class="s2r-l" aria-hidden="true">Sketch</small><small class="s2r-r" aria-hidden="true">Finished</small>
+<input type="range" min="0" max="100" value="50" aria-label="Reveal the sketch or the finished ring">
+</div>
+</section>
+
+
+<section class="section bg-cream"><div class="wrap wrap-wide">
+<div class="head reveal"><div><span class="eyebrow">Signature designs</span><h2>Rings made to be <em>remembered</em></h2></div><p class="lead">Start from one of our designs or use it as inspiration. Add your favourites to a list and send it with your enquiry.</p></div>
+<div class="products" id="featured"></div>
+<div class="tray"><p><span class="eyebrow">My list</span><span data-tray></span></p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-line btn-sm" href="rings.html">See all rings</a><a class="btn btn-dark btn-sm" href="contact.html">Send my list</a></div></div>
+</div></section>
+
+<section class="section cx" aria-labelledby="cxTitle"><div class="wrap cx-grid reveal">
+<h2 id="cxTitle">Shop by <em>custom</em></h2>
+<div class="cx-row-wrap">
+<a class="cx-tile" href="rings.html?cat=engagement"><figure><img src="assets/ref/cat-engagement.webp" alt="" loading="lazy"></figure><span>Engagement</span></a>
+<a class="cx-tile" href="rings.html?cat=solitaire"><figure><img src="assets/brand/preview/cat-solitaire.webp" alt="" loading="lazy"></figure><span>Solitaires</span></a>
+<a class="cx-tile" href="rings.html?cat=fashion"><figure><img src="assets/ref/cat-rings.webp" alt="" loading="lazy"></figure><span>Toi et moi</span></a>
+<a class="cx-tile" href="rings.html?cat=band"><figure><img src="assets/ref/cat-bands.webp" alt="" loading="lazy"></figure><span>Bands</span></a>
+<a class="cx-tile" href="contact.html"><figure><img src="assets/ref/cat-earrings.webp" alt="" loading="lazy"></figure><span>Earrings</span></a>
+<a class="cx-tile" href="contact.html"><figure><img src="assets/ref/cat-bracelets.webp" alt="" loading="lazy"></figure><span>Bracelets</span></a>
+<a class="cx-tile" href="contact.html"><figure><img src="assets/ref/cat-necklaces.webp" alt="" loading="lazy"></figure><span>Necklaces</span></a>
+<a class="cx-tile paper" href="design.html"><figure><img src="assets/brand/preview/cat-idea.webp" alt="" loading="lazy"></figure><span>Your own idea</span></a>
+</div></div></section>
+
+<section class="section bg-mist"><div class="wrap split">
+<div class="media-frame tall reveal"><video data-auto muted loop playsinline preload="none" poster="assets/ref/rings-hand.webp" aria-label="Rings worn on a hand"><source src="assets/ref/rings-hand.mp4" type="video/mp4"></video></div>
+<div class="reveal"><span class="eyebrow">Engagement settings</span><h2>Find the setting that <em>feels like them</em></h2><p class="lead" style="margin-top:16px">Tap a style to look closer, then take it into the ring designer.</p>
+<div class="styles" id="stylePicker"></div>
+<div class="style-stage"><img id="styleImg" src="assets/ref/ring-solitaire.webp" alt=""><div aria-live="polite"><h3 id="styleName"></h3><p id="styleText"></p><a id="styleLink" href="design.html">Design with this setting →</a></div></div>
+<dl class="specs"><div><dt>Metals</dt><dd>14K and 18K yellow, white or rose gold · Platinum</dd></div><div><dt>Stones</dt><dd>Natural or lab-grown diamonds, in the shape you prefer</dd></div><div><dt>Personal touch</dt><dd>Engraving and custom details on request</dd></div></dl>
+</div></div></section>
+
+<section class="section bg-black bg-slate"><div class="wrap bench">
+<div class="reveal"><span class="eyebrow">Inside the workshop</span><h2>Watch your ring <em>come to life.</em></h2><p class="lead" style="margin-top:18px">Every custom piece passes through skilled hands, one careful stage at a time.</p><span class="hand">every piece is drawn first</span><div class="actions"><a class="btn btn-gold" href="design.html">Start a custom ring <span class="arrow">→</span></a></div></div>
+<div class="reels reveal"><div class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/ref/bench-shape.webp" aria-label="Shaping"><source src="assets/ref/bench-shape.mp4" type="video/mp4"></video><span><b>01</b>Shaping</span></div><div class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/ref/bench-solder.webp" aria-label="Soldering"><source src="assets/ref/bench-solder.mp4" type="video/mp4"></video><span><b>02</b>Soldering</span></div><div class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/ref/bench-set.webp" aria-label="Setting"><source src="assets/ref/bench-set.mp4" type="video/mp4"></video><span><b>03</b>Setting</span></div><div class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/ref/bench-tennis.webp" aria-label="Finishing"><source src="assets/ref/bench-tennis.mp4" type="video/mp4"></video><span><b>04</b>Finishing</span></div><div class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/ref/bench-polish.webp" aria-label="Polishing"><source src="assets/ref/bench-polish.mp4" type="video/mp4"></video><span><b>05</b>Polishing</span></div></div></div></section>
+
+<section class="section"><div class="wrap process">
+<div class="media-frame reveal"><video data-auto muted loop playsinline preload="none" poster="assets/ref/making-of.webp" aria-label="A solitaire ring being made"><source src="assets/ref/making-of.mp4" type="video/mp4"></video></div>
+<div class="reveal"><span class="eyebrow">How custom works</span><h2>If you can dream it, we can <em>craft it.</em></h2><p class="lead" style="margin-top:18px">Four simple steps from your first idea to the ring in your hand.</p><div class="steps"><div class="step"><small>STEP 1</small><h4>Share your idea</h4><p>A sketch, a photo or just a few words.</p></div><div class="step"><small>STEP 2</small><h4>Approve the 3D design</h4><p>See your ring from every angle and request changes.</p></div><div class="step"><small>STEP 3</small><h4>We craft it</h4><p>Casting, stone setting and hand finishing.</p></div><div class="step"><small>STEP 4</small><h4>Delivered to you</h4><p>Checked, polished and packed for the big moment.</p></div></div><div class="actions"><a class="btn btn-dark" href="design.html">Start your design</a><a class="btn btn-line" href="craft.html">See our process</a></div></div>
+</div></section>
+
+<section class="section bg-mist"><div class="wrap">
+<div class="head head-center reveal"><span class="eyebrow">Choose your stone</span><h2>Natural and lab-grown <em>diamonds</em></h2><p class="lead">Pick the stone that fits your style and budget. We help you compare before you decide.</p></div>
+<div class="gems reveal"><a class="tile" href="design.html"><img src="assets/ref/dia-certified-cluster.webp" alt="" loading="lazy"><div><h3>Certified stones</h3><p>Ask for a grading report with your centre stone.</p></div></a><a class="tile" href="design.html"><img src="assets/ref/dia-natural.webp" alt="" loading="lazy"><div><h3>Natural diamonds</h3><p>Formed in the earth, each one unique.</p></div></a><a class="tile" href="design.html"><img src="assets/ref/dia-melee.webp" alt="" loading="lazy"><div><h3>Accent stones</h3><p>Small diamonds for pavé bands and halos.</p></div></a><a class="tile" href="design.html"><img src="assets/ref/dia-pairs.webp" alt="" loading="lazy"><div><h3>Side stones</h3><p>Matched pairs in tapered, trapezoid and more.</p></div></a></div></div></section>
+<section class="section bg-black bg-slate"><div class="wrap">
+<div class="head head-center reveal"><span class="eyebrow">Why Custom King</span><h2>A ring that is <em>only yours.</em></h2><p class="lead">For the question, the vows and every moment worth keeping, designed around you.</p></div>
+<div class="occasions reveal"><a class="occasion" href="rings.html?cat=engagement"><figure><img src="assets/brand/preview/rings/06-engagement-front.webp" alt="East-west engagement ring" loading="lazy"></figure><div><span><h3>Proposals</h3><p>The ring for the question.</p></span><i aria-hidden="true">→</i></div></a><a class="occasion" href="rings.html?cat=band"><figure><img src="assets/brand/preview/rings/05-eternity.webp" alt="Eternity wedding band" loading="lazy"></figure><div><span><h3>Weddings</h3><p>Bands made to sit together.</p></span><i aria-hidden="true">→</i></div></a><a class="occasion" href="rings.html?cat=fashion"><figure><img src="assets/brand/preview/rings/09-fashion-crossover.webp" alt="Gold crossover ring" loading="lazy"></figure><div><span><h3>Milestones</h3><p>Mark the moments that matter.</p></span><i aria-hidden="true">→</i></div></a></div>
+<ul class="perks reveal"><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9.183 6.117a6 6 0 1 0 4.511 3.986" /><path d="M14.813 17.883a6 6 0 1 0 -4.496 -3.954" /></svg><div><h4>Made to order</h4><p>Built around your finger, taste and budget.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 17.6l-2 -1.1v-2.5" /><path d="M4 10v-2.5l2 -1.1" /><path d="M10 4.1l2 -1.1l2 1.1" /><path d="M18 6.4l2 1.1v2.5" /><path d="M20 14v2.5l-2 1.12" /><path d="M14 19.9l-2 1.1l-2 -1.1" /><path d="M12 12l2 -1.1" /><path d="M18 8.6l2 -1.1" /><path d="M12 12l0 2.5" /><path d="M12 18.5l0 2.5" /><path d="M12 12l-2 -1.12" /><path d="M6 8.6l-2 -1.1" /></svg><div><h4>3D preview first</h4><p>Approve the design before production starts.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M19 3h-4a2 2 0 0 0 -2 2v12a4 4 0 0 0 8 0v-12a2 2 0 0 0 -2 -2" /><path d="M13 7.35l-2 -2a2 2 0 0 0 -2.828 0l-2.828 2.828a2 2 0 0 0 0 2.828l9 9" /><path d="M7.3 13h-2.3a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h12" /><path d="M17 17l0 .01" /></svg><div><h4>Your choice of metal</h4><p>14K or 18K gold in three colours, or platinum.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5" /><path d="M10 12l-2 -2.2l.6 -1" /></svg><div><h4>Natural or lab-grown</h4><p>Compare both and choose with confidence.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 19c3.333 -2 5 -4 5 -6c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 2.877 2.5 4c1.5 2 2.5 2.5 3.5 1c.667 -1 1.167 -1.833 1.5 -2.5c1 2.333 2.333 3.5 4 3.5h2.5" /><path d="M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2" /><path d="M16 7h4" /></svg><div><h4>Personal engraving</h4><p>A name, a date or a private message.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 14v-3a8 8 0 1 1 16 0v3" /><path d="M18 19c0 1.657 -2.686 3 -6 3" /><path d="M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3" /><path d="M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3" /></svg><div><h4>One point of contact</h4><p>Ask questions to someone who knows your order.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" /></svg><div><h4>Clear quote</h4><p>Know the price and timeline before you commit.</p></div></li><li class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" /></svg><div><h4>Care guidance</h4><p>Simple advice to keep your ring bright.</p></div></li></ul>
+</div></section>
+<section class="section bg-mist" id="enquiry"><div class="wrap enquiry">
+<div class="reveal"><span class="eyebrow">Start here</span><h2>Your ring begins with <em>one message.</em></h2><p class="lead" style="margin-top:18px">No design experience needed. Tell us what you love and we guide the rest.</p>
+<ol class="numbered"><li><div><b>Send your idea</b><span>Fill in the short form with your contact details.</span></div></li><li><div><b>Talk it through</b><span>We discuss style, stone, metal and budget.</span></div></li><li><div><b>Receive your design and quote</b><span>Approve both before anything is made.</span></div></li></ol></div>
+<form class="form reveal" data-enquiry><h3>Tell us about your ring</h3><div class="fields">
+<label class="field">Your name<input name="Name" autocomplete="name" required></label>
+<label class="field">Phone<input name="Phone" type="tel" autocomplete="tel" required></label>
+<label class="field full">Email<input name="Email" type="email" autocomplete="email" required></label>
+</div><fieldset><legend>What are you looking for?</legend><div class="pills"><label><input type="checkbox" name="Looking for" value="Engagement ring"><span>Engagement ring</span></label><label><input type="checkbox" name="Looking for" value="Wedding band"><span>Wedding band</span></label><label><input type="checkbox" name="Looking for" value="Solitaire"><span>Solitaire</span></label><label><input type="checkbox" name="Looking for" value="Fashion ring"><span>Fashion ring</span></label><label><input type="checkbox" name="Looking for" value="Something else"><span>Something else</span></label></div></fieldset><fieldset><legend>Preferred metal</legend><div class="pills"><label><input type="radio" name="Preferred metal" value="Yellow gold"><span>Yellow gold</span></label><label><input type="radio" name="Preferred metal" value="White gold"><span>White gold</span></label><label><input type="radio" name="Preferred metal" value="Rose gold"><span>Rose gold</span></label><label><input type="radio" name="Preferred metal" value="Platinum"><span>Platinum</span></label><label><input type="radio" name="Preferred metal" value="Not sure" checked><span>Not sure</span></label></div></fieldset><div class="fields" style="margin-top:18px"><label class="field full">Your idea<textarea name="Idea" rows="4" placeholder="Stone shape, budget, occasion, date you need it by..."></textarea></label></div><button type="submit" class="btn btn-gold btn-block">Request a consultation</button></form></div></section>
+<section class="section bg-ivory"><div class="wrap faq">
+<div class="reveal"><span class="eyebrow">FAQ</span><h2>Questions before <em>you begin</em></h2><div class="actions"><a class="btn btn-dark" href="contact.html">Ask us anything</a></div></div>
+<div data-faq></div></div></section>
+</main>
+<div id="footer"></div>
+<script src="js/main.js"></script>
+<script>
+// Preview-only changes to the shared header and footer
+document.querySelector(".topbar p").firstChild.textContent = "Custom jewelry in 5–7 business days ";
+document.querySelector(".header .logo img").src = "assets/brand/preview/logo-ivory.png";
+document.querySelector(".footer .logo img").src = "assets/brand/preview/logo-ivory.png";
+document.querySelector(".header-tools .btn").textContent = "Start New Order";
+// "My list" in the header becomes "Login"; there is no login page yet, so the link goes nowhere
+const login = document.querySelector(".header-tools .list-pill");
+login.textContent = "Login";
+login.href = "#";
+login.addEventListener("click", e => e.preventDefault());
+document.querySelector('.nav a[href="index.html"]').setAttribute("aria-current", "page");
+// Signature designs: product photos on #F4EFE2 (preview only).
+// "rings" holds the new photos; the others still use the earlier ones from "cream".
+const newRings = ["06-engagement-front", "03-solitaire-front", "09-fashion-crossover", "05-eternity", "ring-halo", "ring-three-stone", "ring-cathedral"];
+document.querySelectorAll("#featured .card-media img").forEach(img => {
+  const file = img.getAttribute("src").split("/").pop();
+  const folder = newRings.includes(file.replace(".webp", "")) ? "rings" : "cream";
+  img.src = `assets/brand/preview/${folder}/${file}`;
+});
+// Card text matched to the new photos (preview only)
+Object.entries({
+  "east-west": "Radiant-cut centre stone set sideways in a gold bezel.",
+  "oval-solitaire": "One oval stone on a fine pavé band in yellow gold.",
+  "halo": "Princess-cut centre on a pavé band.",
+  "three-stone": "Three emerald-cut stones on a smooth gold band.",
+  "cathedral": "Radiant-cut centre on a pavé band."
+}).forEach(([id, text]) => {
+  const button = document.querySelector(`#featured [data-add="${id}"]`);
+  button.closest(".card-body").querySelector("p").textContent = text;
+});
+// Setting styles: photos from the "Rings made to be remembered" folder, matched to each box (preview only).
+// Paths start from main.js's assets/ref/ prefix.
+const NEW = "../brand/preview/styles/", OLD = NEW; // copies cropped to fill each box
+const styleChanges = {
+  "solitaire": { img: NEW + "03-solitaire-front", text: "One oval stone leads, on a fine pavé band." },
+  "halo": { img: NEW + "ring-halo", text: "A princess-cut centre framed by a pavé band." },
+  "three-stone": { img: NEW + "ring-three-stone" },
+  "bezel": { img: OLD + "ring-bezel" },
+  "east-west": { img: NEW + "06-engagement-front" },
+  "toi-et-moi": { id: "crossover", name: "Crossover", img: NEW + "09-fashion-crossover", text: "Two pear stones meeting on a bypass band." },
+  "cathedral": { img: NEW + "ring-cathedral", text: "A radiant-cut centre stone on a pavé band." },
+  "antique": { id: "eternity", name: "Eternity", img: NEW + "05-eternity", text: "Stones all the way around the band." }
+};
+STYLES.forEach(style => Object.assign(style, styleChanges[style.id]));
+const picker = document.getElementById("stylePicker");
+picker.replaceWith(picker.cloneNode(false)); // drops the first listener before drawing again
+stylePicker();
+// Hero: sketch-to-ring slider
+const s2r = document.getElementById("s2r");
+s2r.querySelector("input").addEventListener("input", e => s2r.style.setProperty("--x", e.target.value + "%"));
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@ button { cursor: pointer; background: none; border: 0; }
 .wrap-wide { max-width: calc(1600px + var(--pad) * 2); } /* Signature designs section */
 .bg-ivory { background: var(--ivory); }
 .bg-mist { background: #F8FAFB; }
+.bg-cream { background: #EFE7D1; } /* Signature designs section */
 .bg-black { background: var(--black); color: var(--white); }
 .bg-black.bg-slate { background: #223844; } /* workshop videos and "Why" sections */
 
@@ -68,7 +69,7 @@ h1 em, h2 em { font-weight: 500; color: var(--gold-ink); }
 .header { position: sticky; top: 0; z-index: 50; background: var(--white); color: var(--black); border-bottom: 1px solid var(--line); box-shadow: 0 6px 20px rgba(17,17,17,.06); }
 .header .wrap { display: flex; align-items: center; gap: 28px; height: 80px; }
 .logo { display: inline-flex; flex: none; }
-.logo img { width: auto; height: 54px; }
+.logo img { width: auto; height: 32px; }
 .nav { display: flex; gap: 28px; margin-left: 20px; font-size: 14px; font-weight: 500; }
 .nav a { position: relative; padding-block: 8px; color: rgba(17,17,17,.75); }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
@@ -290,7 +291,7 @@ legend { font-size: 12.5px; font-weight: 600; margin-bottom: 9px; }
 .footer { background: #16242C; color: rgba(255,255,255,.65); font-size: 13px; border-top: 1px solid rgba(201,169,110,.3); }
 .footer .cols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 36px; padding-block: 60px 40px; }
 .footer .logo { margin-bottom: 16px; }
-.footer .logo img { height: 63px; }
+.footer .logo img { height: 36px; }
 .footer h5 { font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
 .footer ul { list-style: none; display: grid; gap: 8px; }
 .footer li a:hover { color: var(--soft-gold); }
@@ -330,7 +331,7 @@ legend { font-size: 12.5px; font-weight: 600; margin-bottom: 9px; }
   .footer .cols > div:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .logo img { height: 40px; }
+  .logo img { height: 24px; }
   .header .wrap { gap: 10px; }
   .header-tools .btn { display: none; }
   .stats .wrap { grid-template-columns: 1fr 1fr; }
@@ -362,3 +363,14 @@ legend { font-size: 12.5px; font-weight: 600; margin-bottom: 9px; }
 .designer .styles input:focus-visible + img { outline: 2px solid var(--black); outline-offset: 2px; }
 .designer .styles.pills { display: grid; }
 .designer .styles label { position: relative; }
+
+/* Signature designs section buttons */
+.bg-cream .btn { background: #013422; border-color: #013422; color: #FFFFFF; }
+.bg-cream .btn:hover { background: #02482F; border-color: #02482F; box-shadow: 0 12px 28px rgba(1,52,34,.28); }
+.bg-cream .btn[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.bg-cream .tray { background: #013422; border-color: #BB975C; }
+.bg-cream .tray p, .bg-cream .tray .eyebrow { color: #FFFFFF; }
+.bg-cream .tray .btn { background: #EFE7D1; border-color: #EFE7D1; color: #013422; }
+.bg-cream .tray .btn:hover { background: #FFFFFF; border-color: #FFFFFF; }
+.bg-cream h2 { color: #231F20; } /* Onyx Black */
+.bg-cream .card-media { background: #F4EFE2; } /* product photo backdrop */
