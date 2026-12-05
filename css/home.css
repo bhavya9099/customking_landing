@@ -530,3 +530,6 @@ img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .
 /* Diamond card headings: a little larger */
 .gems .tile h3 { font-size: 30px; line-height: 1.2; }
 @media (max-width: 800px) { .gems .tile h3 { font-size: 24px; } }
+/* Workshop video labels: 2px larger */
+.reels .reel span { font-size: 14px; }
+.reels .reel b { font-size: 12px; }
