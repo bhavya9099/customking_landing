@@ -521,3 +521,9 @@ img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .
 .section:has(.perks) { padding-bottom: 60px; } /* Why Custom King: space below the feature boxes */
 #enquiry { padding-block: 60px; } /* Start here: space above and below */
 .section:has(.faq) { padding-block: 60px; } /* FAQ: space above and below */
+/* Start here steps: larger text */
+#enquiry .numbered { margin-top: 34px; gap: 26px; }
+#enquiry .numbered li { grid-template-columns: 44px 1fr; gap: 18px; }
+#enquiry .numbered li::before { width: 42px; height: 42px; font-size: 15px; }
+#enquiry .numbered b { font-size: 21px; line-height: 1.35; margin-bottom: 4px; }
+#enquiry .numbered span { font-size: 17px; line-height: 1.6; }
