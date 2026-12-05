@@ -533,3 +533,10 @@ img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .
 /* Workshop video labels: 2px larger */
 .reels .reel span { font-size: 14px; }
 .reels .reel b { font-size: 12px; }
+/* Setting style names: 2px larger */
+#stylePicker .style-btn { font-size: 13.5px; }
+/* Engagement settings table: 2px larger */
+.section:has(#stylePicker) .specs div { font-size: 15.5px; }
+.section:has(#stylePicker) .specs dt { font-size: 13px; }
+/* How custom works step text: 2px larger */
+.steps .step p { font-size: 15px; }
