@@ -28,6 +28,8 @@ Object.entries({
   const button = document.querySelector(`#featured [data-add="${id}"]`);
   button.closest(".card-body").querySelector("p").textContent = text;
 });
+// No "Add to my list" buttons on the home page cards
+document.querySelectorAll("#featured [data-add]").forEach(button => button.remove());
 // Setting styles: photos from the "Rings made to be remembered" folder, matched to each box (home page only).
 // Paths start from main.js's assets/ref/ prefix.
 const NEW = "../brand/preview/styles/", OLD = NEW; // copies cropped to fill each box
@@ -62,3 +64,5 @@ document.addEventListener("click", e => {
 });
 // Header menu: Home only for now. The full menu is NAV in main.js; delete these lines to show it again.
 document.querySelectorAll('.nav a:not([href="index.html"])').forEach(link => link.remove());
+// Second home page, listed after Home
+document.querySelector("#nav").insertAdjacentHTML("beforeend", '<a href="home-2.html">Home-2</a>');

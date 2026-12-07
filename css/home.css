@@ -573,3 +573,4 @@ img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .
 }
 @media (max-height: 500px) and (orientation: landscape) { .header .wrap { height: 60px; } } /* phone held sideways */
 @media (min-width: 2200px) { .bhero-copy { padding-left: calc((100vw - 1600px) / 2); padding-right: 24px; } .bhero h1 { font-size: 80px; } } /* banner text lines up with the sections below */
+#featured .card-body p { margin-bottom: 0; } /* no button under the card text */
