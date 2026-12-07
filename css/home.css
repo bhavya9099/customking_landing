@@ -1,4 +1,4 @@
-/* Based on css/style.css; image paths are relative to the site root */
+  /* Based on css/style.css; image paths are relative to the site root */
 :root {
   --black: #013422;
   --gold: #BB975C;
@@ -540,3 +540,36 @@ img, video, .card, .media-frame, .tile, .occasion, .perk, .form, .faq details, .
 .section:has(#stylePicker) .specs dt { font-size: 13px; }
 /* How custom works step text: 2px larger */
 .steps .step p { font-size: 15px; }
+
+/* ===== Responsive fixes: phones, tablets and very wide screens ===== */
+@media (max-width: 800px) {
+  .field input, .field select, .field textarea { font-size: 16px; } /* stops iPhone zooming in when a field is tapped */
+}
+@media (max-width: 1100px) {
+  .split .media-frame.tall { max-width: 720px; margin-inline: auto; } /* hand video: not oversized on tablets */
+}
+@media (max-width: 900px) {
+  .process { grid-template-columns: 1fr; gap: 28px; }
+  .process .media-frame { width: 100%; max-width: 720px; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .bhero .actions .btn, .process .actions .btn { width: 100%; }
+  #featured .card .btn-sm { font-size: 10.5px; letter-spacing: .08em; padding-inline: 4px; }
+  .tray .btn { flex: 1 1 130px; }
+  /* Diamond cards: picture on top, text below, so they never overlap */
+  .gems { gap: 10px; }
+  .gems .tile { display: flex; flex-direction: column; aspect-ratio: auto; }
+  .gems .tile img { position: static; height: auto; aspect-ratio: 1; object-position: center top; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .gems .tile::after { display: none; }
+  .gems .tile div { position: static; padding: 4px 12px 14px; }
+  .gems .tile h3 { font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .topbar p { letter-spacing: .08em; font-size: 10.5px; }
+  .bhero h1 { font-size: 39px; }
+  .bhero .eyebrow { letter-spacing: .18em; }
+  .cx-tile span { font-size: 10px; letter-spacing: .06em; }
+  #stylePicker .style-btn { font-size: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) { .header .wrap { height: 60px; } } /* phone held sideways */
+@media (min-width: 2200px) { .bhero-copy { padding-left: calc((100vw - 1600px) / 2); padding-right: 24px; } .bhero h1 { font-size: 80px; } } /* banner text lines up with the sections below */
