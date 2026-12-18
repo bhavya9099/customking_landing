@@ -65,4 +65,4 @@ document.addEventListener("click", e => {
 // Header menu: Home only for now. The full menu is NAV in main.js; delete these lines to show it again.
 document.querySelectorAll('.nav a:not([href="index.html"])').forEach(link => link.remove());
 // Second home page, listed after Home
-document.querySelector("#nav").insertAdjacentHTML("beforeend", '<a href="home-2.html">Home-2</a>');
+document.querySelector("#nav").insertAdjacentHTML("beforeend", '<a href="home-2.html">Home-2</a><a href="jck.html">JCK</a><a href="jck-2.html">JCK-2</a>');
